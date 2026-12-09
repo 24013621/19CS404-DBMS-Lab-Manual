@@ -1,184 +1,292 @@
-# Experiment 4: Aggregate Functions, Group By and Having Clause
-
+# Experiment 5: Subqueries and Views
 ## AIM
-To study and implement aggregate functions, GROUP BY, and HAVING clause with suitable examples.
+To study and implement subqueries and views.
 
 ## THEORY
 
-### Aggregate Functions
-These perform calculations on a set of values and return a single value.
+### Subqueries
+A subquery is a query inside another SQL query and is embedded in:
+- WHERE clause
+- HAVING clause
+- FROM clause
 
-- **MIN()** – Smallest value  
-- **MAX()** – Largest value  
-- **COUNT()** – Number of rows  
-- **SUM()** – Total of values  
-- **AVG()** – Average of values
+**Types:**
+- **Single-row subquery**:
+  Sub queries can also return more than one value. Such results should be made use along with the operators in and any.
+- **Multiple-row subquery**:
+  Here more than one subquery is used. These multiple sub queries are combined by means of ‘and’ & ‘or’ keywords.
+- **Correlated subquery**:
+  A subquery is evaluated once for the entire parent statement whereas a correlated Sub query is evaluated once per row processed by the parent statement.
 
-**Syntax:**
+**Example:**
 ```sql
-SELECT AGG_FUNC(column_name) FROM table_name WHERE condition;
+SELECT * FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
 ```
-### GROUP BY
-Groups records with the same values in specified columns.
-**Syntax:**
+### Views
+A view is a virtual table based on the result of an SQL SELECT query.
+**Create View:**
 ```sql
-SELECT column_name, AGG_FUNC(column_name)
-FROM table_name
-GROUP BY column_name;
+CREATE VIEW view_name AS
+SELECT column1, column2 FROM table_name WHERE condition;
 ```
-### HAVING
-Filters the grouped records based on aggregate conditions.
-**Syntax:**
+**Drop View:**
 ```sql
-SELECT column_name, AGG_FUNC(column_name)
-FROM table_name
-GROUP BY column_name
-HAVING condition;
+DROP VIEW view_name;
 ```
+
 **Question 1**
 --
-<img width="1187" height="565" alt="image" src="https://github.com/user-attachments/assets/849d52ca-eb62-403b-94ba-258412753517" />
+Write a SQL query to List departments with names longer than the average length
 
-SELECT name, city
-FROM customer
-WHERE city IN (
-  SELECT city
-  FROM customer
-  WHERE id IN (3, 7)
-);
+```sql
+
+SELECT department_id,department_name
+from Departments
+WHERE LENGTH (department_name)>
+(
+SELECT AVG(LENGTH(department_name))
+FROM Departments
+)
+```
 
 **Output:**
 
-<img width="918" height="546" alt="image" src="https://github.com/user-attachments/assets/8db37e30-99a5-4682-860e-dbc764440122" />
+![image](https://github.com/user-attachments/assets/61c5fa76-63eb-4a4e-b5f4-b35c61c8f60d)
+
+
 **Question 2**
-<img width="1223" height="712" alt="image" src="https://github.com/user-attachments/assets/5501eee4-3109-4733-97bf-cc5eb66c8c20" />
+---
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $1500.
 
-SELECT student_name, grade
-FROM GRADES g
-WHERE grade = (
-  SELECT MIN(grade)
-  FROM GRADES
-  WHERE subject = g.subject
-);
+Sample table: CUSTOMERS
+
+ID NAME AGE ADDRESS SALARY
+
+1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
+
+7 Muffy 24 Indore 10000
+
+```sql
+SELECT * 
+FROM CUSTOMERS
+WHERE SALARY > 1500;
+```
 
 **Output:**
-<img width="1177" height="531" alt="image" src="https://github.com/user-attachments/assets/b8a5cfc4-85cf-4f58-835c-f5210d1a3c10" />
+
+![image](https://github.com/user-attachments/assets/5455e038-2759-421b-99c6-54dd029d27e1)
+
+
 **Question 3**
 ---
-<img width="1205" height="593" alt="image" src="https://github.com/user-attachments/assets/dd092769-2758-4059-9cbe-ae20f71b7353" />
+Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 2.5 Lakh
 
-SELECT name
-FROM customer
-WHERE phone IN (
-  SELECT phone
-  FROM customer
-  GROUP BY phone
-  HAVING COUNT(*) = 1
+```sql
+SELECT id,name,age,city,income
+FROM Employee
+WHERE age < (
+    SELECT AVG(age)
+    FROM Employee
+    WHERE income > 250000
 );
+```
 
 **Output:**
-<img width="814" height="541" alt="image" src="https://github.com/user-attachments/assets/87b8c775-96a7-4df6-8f45-db2122cacf1a" />
-
+![image](https://github.com/user-attachments/assets/59b67b38-518e-4d14-a96c-8b4da0ccc4b2)
 
 **Question 4**
 ---
-<img width="1178" height="772" alt="image" src="https://github.com/user-attachments/assets/6423d8b4-7f07-438e-ac13-65d679adebf4" />
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose AGE is LESS than $30
 
-SELECT *
-FROM customer
-WHERE customer_id = (
-  SELECT salesman_id - 2001
-  FROM salesman
-  WHERE name = 'Mc Lyon'
-);
+Sample table: CUSTOMERS
+
+ID NAME AGE ADDRESS SALARY
+
+1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
+
+7 Muffy 24 Indore 10000
+
+```sql
+SELECT * 
+FROM CUSTOMERS
+WHERE AGE < 30;
+```
 
 **Output:**
-<img width="1250" height="412" alt="image" src="https://github.com/user-attachments/assets/389c3a3a-c08e-4b15-87e5-72a27aaf252b" />
+
+![image](https://github.com/user-attachments/assets/596208e4-a577-46e2-85c9-df2cabf3ebea)
+
 **Question 5**
 ---
-<img width="936" height="554" alt="image" src="https://github.com/user-attachments/assets/6ef219b6-c1ac-43d0-b9d7-fa3a4c7f5c57" />
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
+Sample table: CUSTOMERS
 
-SELECT medication_id, medication_name, dosage
-FROM Medications
-WHERE dosage = (
-  SELECT MIN(dosage)
-  FROM Medications
-);
+ID NAME AGE ADDRESS SALARY
+
+1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
+
+7 Muffy 24 Indore 10000
+
+```sql
+
+SELECT * 
+FROM CUSTOMERS
+WHERE ADDRESS = 'Delhi';
+```
 
 **Output:**
-<img width="1016" height="497" alt="image" src="https://github.com/user-attachments/assets/efdc2112-a6c0-4eca-b106-e3e8b01fe36a" />
+
+![image](https://github.com/user-attachments/assets/dd79dbfe-1345-4e4e-94a4-157427fa70a6)
 
 **Question 6**
 ---
-<img width="1198" height="681" alt="image" src="https://github.com/user-attachments/assets/37a209b0-4947-4a15-ad2a-cefff798e29d" />
+From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
 
-SELECT *
-FROM Employee
-WHERE age < (
-  SELECT AVG(age)
-  FROM Employee
-  WHERE income > 250000
-);
+salesman table
+
+name type
+
+salesman_id numeric(5) name varchar(30) city varchar(15) commission decimal(5,2)
+
+customer table
+
+name type
+
+customer_id int cust_name text city text grade int salesman_id int
 
 
-**Output:**<img width="1245" height="624" alt="image" src="https://github.com/user-attachments/assets/c96c28b2-b829-4340-a56d-cc6d8f106a59" />
+```sql
+SELECT s.salesman_id, s.name
+FROM salesman s
+JOIN customer c ON s.salesman_id = c.salesman_id
+GROUP BY s.salesman_id, s.name
+HAVING COUNT(c.customer_id) > 1;
+```
 
+**Output:**
+
+![image](https://github.com/user-attachments/assets/b8aa43ee-fadc-4fbc-b6a7-f3ab07754e5f)
 
 
 **Question 7**
 ---
-<img width="1162" height="637" alt="image" src="https://github.com/user-attachments/assets/b4986105-e4ce-46c9-9c17-0d269ee97490" />
+Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
 
+salesman table
+
+name type
+
+salesman_id numeric(5) name varchar(30) city varchar(15) commission decimal(5,2)
+
+customer table
+
+name type
+
+customer_id int cust_name text city text grade int salesman_id int
+
+
+```sql
 SELECT *
-FROM Employee
-WHERE age < (
-  SELECT AVG(age)
-  FROM Employee
-  WHERE income > 1000000
+FROM customer
+WHERE customer_id = (
+    SELECT s.salesman_id - 2001
+    FROM salesman s
+    WHERE s.name = 'Mc Lyon'
 );
-**Output:**
-<img width="1280" height="508" alt="image" src="https://github.com/user-attachments/assets/c385b22e-3f27-4bf7-9128-e644ad181def" />
+```
 
+**Output:**
+
+![image](https://github.com/user-attachments/assets/aa53bb8e-7d8a-4102-9e6e-574d94cdb1c6)
 
 **Question 8**
 ---
-<img width="1011" height="777" alt="image" src="https://github.com/user-attachments/assets/5c0236ad-eda9-489f-818c-7dfa75363eeb" />
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $4500.
 
-SELECT *
+Sample table: CUSTOMERS
+
+ID NAME AGE ADDRESS SALARY
+
+1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
+
+7 Muffy 24 Indore 10000
+
+```sql
+SELECT * 
 FROM CUSTOMERS
-WHERE SALARY > 1500;
+WHERE SALARY > 4500;
+```
+
 **Output:**
 
-<img width="1263" height="681" alt="image" src="https://github.com/user-attachments/assets/07a0a620-51c7-4dc1-8b5e-760b9db6f560" />
+![image](https://github.com/user-attachments/assets/1a6d62f1-ad8b-4e1f-a5ca-ba0c46e29b6a)
 
 **Question 9**
-<img width="1104" height="476" alt="image" src="https://github.com/user-attachments/assets/fe917261-edb9-48de-96e6-f2fe0ec139d3" />
+---
+Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 2.5 Lakh
+Employee Table
 
-SELECT *
-FROM Departments
-WHERE LENGTH(department_name) > (
-  SELECT AVG(LENGTH(department_name))
-  FROM Departments
-);
+name             type
+
+------------   ---------------
+
+id                    INTEGER
+
+name              TEXT
+
+age                 INTEGER
+
+city                 TEXT
+
+income           INTEGER
+
+
+```sql
+SELECT
+    id,
+    name,
+    age,
+    city,
+    income
+FROM
+    Employee
+WHERE
+    age < (
+        SELECT
+            AVG(age)
+        FROM
+            Employee
+        WHERE
+            income > 250000
+    );
+
+```
 
 **Output:**
+<img width="407" alt="image" src="https://github.com/user-attachments/assets/0a90c64e-54ab-4f2f-8e5b-2379d1e8fdfc" />
 
-<img width="679" height="475" alt="image" src="https://github.com/user-attachments/assets/4c7257d4-089f-4231-8193-b250fc3037b4" />
+
+
 **Question 10**
 ---
-<img width="1059" height="724" alt="image" src="https://github.com/user-attachments/assets/de1bf945-84b9-4070-8d02-55329429060c" />
+Write a SQL query that retrieve all the columns from the table "Grades", where the grade is equal to the maximum grade achieved in each subject.
 
+```sql
 SELECT *
-FROM CUSTOMERS
-WHERE SALARY < 2500;
-**Output:**
-<img width="1274" height="553" alt="image" src="https://github.com/user-attachments/assets/a8ef9a91-1b47-466f-9a80-a0221bb5cded" />
+FROM Grades g
+WHERE grade = (
+    SELECT MAX(grade)
+    FROM Grades
+    WHERE subject = g.subject
+    GROUP BY subject
+);
+```
 
+**Output:**
+
+![image](https://github.com/user-attachments/assets/ee3ffb42-51f2-473e-9621-f5a8c3772024)
 
 
 ## RESULT
-Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
-
-
-
-
+Thus, the SQL queries to implement subqueries and views have been executed successfully.
