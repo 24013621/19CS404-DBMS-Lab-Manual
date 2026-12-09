@@ -6,6 +6,8 @@ To understand and apply ER modeling concepts by creating ER diagrams for real-wo
 ## Purpose
 Gain hands-on experience in designing ER diagrams that represent database structure including entities, relationships, attributes, and constraints.
 
+---
+
 # Scenario A: City Fitness Club Management
 
 **Business Context:**  
@@ -20,40 +22,39 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 - Payments tracked for memberships and sessions.
 
 ### ER Diagram:
-<img width="871" height="981" alt="image" src="https://github.com/user-attachments/assets/f7bb82dd-3add-4392-a469-f22d32803199" />
+<img width="1358" height="922" alt="image" src="https://github.com/user-attachments/assets/3789b60f-b09a-4ee9-b4c8-2e679588a5ce" />
 
+![ER Diagram](er_diagram_fitness.png)
 
 ### Entities and Attributes
 
-| Entity          |         Attributes (PK, FK)               | Notes    |
-|-----------------|-------------------------------------------|----------|		
-| Trainer         | Trainer_ID,Trainer_Name                   |          | 
-| Member          |Member_ID,Member_Name,Membership_type      |          |       
-| Fitness_Program	| Yoga, Zumba, Weight_Training              |          |       
-| Session	        | Session_ID, Attendance                    |          |       
-| Payment 	      | Payment_ID, Amount                        |          |
+
+| Member                  | MemberID (PK), Name, Phone, MembershipType                | Stores member personal and membership details |
+| ----------------------- | --------------------------------------------------------- | --------------------------------------------- |
+| Program                 | ProgramID (PK), Type, Duration                            | Different fitness programs (Yoga, Zumba,etc.) |
+| Trainers                | TrainerID (PK), Name, Phone, Specialization, Experience   | Trainers working in the gym                   |
+| PersonalTrainingSession | SessionID (PK), MemberID (FK), TrainerID (FK), Date, Time | Personal training session booked by members   |
+| Attendance              | ID (PK), MemberID (FK), ProgramID (FK), Date, Status      | Tracks which member attended which program    |
+| Payment                 | ID (PK), MemberID (FK), Amount, Date, Mode                | Payment records of members                    |     |
+
 
 ### Relationships and Constraints
 
-|         Relationship       |  Cardinality | Participation | Notes |
-|----------------------------|--------------|---------------|-------|
-| Trainers ↔ Members         | many-to-many | book          |       |
-| Members ↔ Fitness_Program  | many-to-many | enroll        |       |
-| Trainers ↔ Fitness_Program | many-to-many | assigned to   |       |
-| Trainers ↔ Session         | one-to-many  | conducted by  |       |
-| Session ↔ Payment          | one-to-one   | generates     |        |
+
+| **Relationship**                | **Cardinality** | **Participation**     | **Notes**                            |
+| ------------------------------- | --------------- | --------------------- | ------------------------------------ |
+| Member–Program                  | M\:N            | Partial on both sides | Attendance links Members to Programs |
+| Program–Trainers                | M\:N            | Partial               | Trainers may run multiple programs   |
+| Member–PersonalTrainingSession  | 1\:M            | Total on PTS side     | Each session must belong to a member |
+| Trainer–PersonalTrainingSession | 1\:M            | Total on PTS side     | Each session requires one trainer    |
+| Member–Attendance               | 1\:M            | Total on Attendance   | Attendance entry refer to a member   |
+| Program–Attendance              | 1\:M            | Total                 | Attendance linked to programs        |
+| Member–Payment                  | 1\:M            | Total on Payment      | Payment must be made by a member     |
 
 ### Assumptions
-
-Each member and trainer has a unique ID.
-
-A member can enroll in more than one fitness program.
-
-A trainer can handle multiple sessions and programs.
-
-Each session is conducted by one trainer and records attendance.
-
-Each session generates one payment with a fixed amount.
+- A member can join multiple programs.
+-Trainers can be assigned to multiple programs.
+-Personal training sessions always involve one trainer and one member.
 
 # Scenario B: City Library Event & Book Lending System
 
@@ -69,35 +70,35 @@ The Central Library wants to manage book lending and cultural events.
 - Overdue fines apply for late returns.
 
 ### ER Diagram:
-<img width="801" height="931" alt="image" src="https://github.com/user-attachments/assets/28b39580-9bb2-4391-aa60-a86e2569a5d1" />
-
+![Image](https://github.com/user-attachments/assets/c2131fa3-c682-48b2-b17c-fab26464540c)
 
 ### Entities and Attributes
-
-| Entity  |      Attributes (PK, FK)          | Notes |
-|---------|-----------------------------------|-------|
-| Member  | Member_ID,Member_Name,Phone_no    |       |
-| Book    | Book_ID,Title,Author              |       |
-| Loan    | Loan_ID,Loan_Date,Return_Date     |       |
-| Event   | Event_ID,Event_Name,Event_Date    |       |                    
-| Speaker | Speaker_ID,Speaker_Name,Expertise |       |
-| Room    | Room_no, Capacity, Purpose        |       |
-
-
-<img width="618" height="350" alt="image" src="https://github.com/user-attachments/assets/1cf3588e-0829-42ad-9bb6-13b967fe4983" />
+| **Entity**   | **Attributes (PK, FK)**                                                   | **Notes**                        |
+| ------------ | ------------------------------------------------------------------------- | -------------------------------- |
+| Member       | MemberID (PK), MemberName, Email, Phone                                   | Library members                  |
+| Book         | BookID (PK), BookName, Author, Genre                                      | Books available in the library   |
+| Loan         | LoanID (PK), MemberID (FK), BookID (FK), LoanDate, ReturnDate, FineAmount | Tracks borrowing of books        |
+| Room         | RoomID (PK), Capacity, Purpose                                            | Rooms used for events            |
+| Event        | EventID (PK), EventName, EventDate, RoomID (FK)                           | Events scheduled in the library  |
+| Speaker      | SpeakerID (PK), Name, Specialization                                      | Speakers invited for events      |
+| EventSpeaker | EventID (FK), SpeakerID (FK)                                              | Event can have multiple speakers |
 
 
+### Relationships and Constraints
+
+| **Relationship** | **Cardinality** | **Participation** | **Notes**                                                                |
+| ---------------- | --------------- | ----------------- | ------------------------------------------------------------------------ |
+| Member–Loan      | 1 : M           | Total on Loan     | A loan must belong to one member                                         |
+| Book–Loan        | 1 : M           | Total on Loan     | A loan must refer to one book                                            |
+| Room–Event       | 1 : M           | Total on Event    | An event must be assigned a room                                         |
+| Event–Speaker    | M : N           | Partial           | Eventsmay have multiple speakers,and speakers may attend multiple events |
+| Member–Event     | M : N           | Partial           | Members may attend multiple events                                       |
+| Book–Member      | M : N           | Total on both     | Many members can borrow many books over time                             |
 ### Assumptions
-
-Each member, book, event, loan, speaker, and room has a unique ID.
-
-A member can borrow multiple books, but a book is borrowed by one member at a time.
-
-A loan record is created for each book borrowed, with loan and return dates.
-
-A member can register for multiple events, and each event can have many members.
-
-Each event is conducted in one room and can have multiple speakers.
+- A member can borrow multiple books, but each loan entry is for one book at a time.
+- FineAmount is calculated separately and stored in the Loan entity.
+- A room can host many events but an event can take place in only one room.
+---
 
 # Scenario C: Restaurant Table Reservation & Ordering
 
@@ -113,36 +114,44 @@ A popular restaurant wants to manage reservations, orders, and billing.
 - Waiters assigned to serve reservations.
 
 ### ER Diagram:
-<img width="801" height="821" alt="image" src="https://github.com/user-attachments/assets/f22dc92d-1f71-4218-820b-cc622f259d93" />
+![Image](https://github.com/user-attachments/assets/e042b8a0-0182-463e-84ed-4118d5c8f040)
 
 
 ### Entities and Attributes
 
-| Entity | Attributes (PK, FK) | Notes |
-|--------|--------------------|-------|
-| Customer        |  Customer_ID, Customer_Name, Phone_no                  |       |
-|  Orders       |  Order_ID, Starter, Main, Dessert                  |       |
-| Reservation        |  Reservation_ID, Date, Time                  |       |
-| Table        |  Table_ID, Location, Capacity                   |       |
-| Waiters       |  Waiter_ID, Name                  |       |
-| Bill        | Bill_ID, Total_Amount                   |       |
+| Entity    | Attributes (PK, FK)                                                                     | Notes                              |
+|-----------|-----------------------------------------------------------------------------------------|------------------------------------|
+|Customer	  |CustomerID (PK), Name, Email, Contact	                                                  |Customer details                    |      
+|Dish	      |DishID (PK), DishName, Price, Category	                                                  |Menu items served                   |
+|Waiter	    |WaiterID (PK), Name, Contact, Shift	                                                    |Staff who serve customers           |
+|Reservation|ReservationID (PK), CustomerID (FK), TableID, Date, Time  	                              |Table reservations made by customers|
+|Orders	    |OrderID (PK), CustomerID (FK), ReservationID (FK), DishID (FK), WaiterID (FK), OrderTime	|Order placed for dishes             | 
+|Billing	  |BillID (PK), ReservationID (FK), TotalAmount, ServiceCharge	                            |Final bill for reservation          |               
+
 
 ### Relationships and Constraints
+| Relationship        | Cardinality | Participation       | Notes                                      |
+|---------------------|-------------|---------------------|--------------------------------------------|
+|Customer–Reservation	| 1 : M	      |Total on Reservation	|A reservation must be linked to a customer  |
+|Customer–Orders	    | 1 : M	      |Total on Orders	    |An order is always placed by a customer     |
+|Reservation–Billing	| 1 : 1	      |Total on Billing	    |Every reservation has exactly one bill      |
+|Reservation–Orders	  | 1 : M	      |Partial	            |Not all reservations may have orders        |
+|Dish–Orders	        | 1 : M	      |Total on Orders	    |An order must refer to a dish               | 
+|Waiter–Orders	      | 1 : M	      |Total	              |Each order is served by one waiter          |
+|Customer–Billing	    | 1 : M       |Partial	            |Customer pays the bill for their reservation|   
 
-| Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-| Customer  - Orders           |   one-to-many         |    places             |       |
-|  Customer  -Reservation           |  one-to-many           |  makes               |       |
-|  Reservation -  Table         |  many-to-one          |   reserves              |       |
-|  Reservation - Waiters          |   many-to-one            | serves              |       |
-| Reservation  - Bill           |    many-to-one           |  generates              |       |
 ### Assumptions
+- A customer may or may not make a reservation before ordering.
+- Each order contains one dish per entry (multiple dishes = multiple order entries).
+- Billing is done per reservation, not per individual order.
+- A waiter can serve multiple orders but an order is handled by exactly one waiter.
 
-Each customer, order, reservation, table, waiter, and bill has a unique ID.
+---
 
-A customer can place multiple orders, but each order belongs to one customer.
+## Instructions for Students
 
-A customer can make multiple reservations, and each reservation is for one table.
-
-Each reservation is served by one waiter.
-
+1. Complete **all three scenarios** (A, B, C).  
+2. Identify entities, relationships, and attributes for each.  
+3. Draw ER diagrams using **draw.io / diagrams.net** or hand-drawn & scanned.  
+4. Fill in all tables and assumptions for each scenario.  
+5. Export the completed Markdown (with diagrams) as **a single PDF**
