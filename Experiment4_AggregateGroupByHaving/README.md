@@ -35,321 +35,150 @@ FROM table_name
 GROUP BY column_name
 HAVING condition;
 ```
-
 **Question 1**
 --
-What is the total number of appointments scheduled for each day?
+<img width="1187" height="565" alt="image" src="https://github.com/user-attachments/assets/849d52ca-eb62-403b-94ba-258412753517" />
 
-Table: Appointments
-
-name                 type
--------------------  ----------
-AppointmentID        INTEGER
-PatientID            INTEGER
-DoctorID             INTEGER
-AppointmentDateTime  DATETIME
-Purpose              TEXT
-Status               TEXT
- 
-
-For example:
-
-Result
-AppointmentDate  TotalAppointments
----------------  -----------------
-2024-02-16       4
-2024-02-18       1
-2024-02-20       1
-2024-02-21       1
-2024-02-22       1
-2024-02-23       2
-
-
-```sql
-select date(AppointmentDateTime) as "AppointmentDate",
-count(*) as TotalAppointments
-from Appointments
-group by date(AppointmentDateTime)
-order by date(AppointmentDateTime);
-```
+SELECT name, city
+FROM customer
+WHERE city IN (
+  SELECT city
+  FROM customer
+  WHERE id IN (3, 7)
+);
 
 **Output:**
 
-<img width="941" height="737" alt="image" src="https://github.com/user-attachments/assets/59c9a501-fcb7-43b3-b19b-2e0adb6c472d" />
-
-
+<img width="918" height="546" alt="image" src="https://github.com/user-attachments/assets/8db37e30-99a5-4682-860e-dbc764440122" />
 **Question 2**
----
-How many patients are covered by each insurance company?
+<img width="1223" height="712" alt="image" src="https://github.com/user-attachments/assets/5501eee4-3109-4733-97bf-cc5eb66c8c20" />
 
-Sample table:Insurance Table
-
-name               type
------------------  ----------
-InsuranceID        INTEGER
-PatientID          INTEGER
-InsuranceCompany   TEXT
-PolicyNumber       TEXT
-PolicyHolder       TEXT
-ValidityPeriod     TEXT
-For example:
-
-Result
-InsuranceCompany   TotalPatients
------------------  -------------
-DEF Insurance      1
-GHI Insurance      1
-GLM Insurance      2
-JKL Insurance      1
-MNO Insurance      3
-PQR Insurance      1
-YZA Insurance      1
-
-
-```sql
-select "InsuranceCompany",
-count("PatientID") as TotalPatients
-from "Insurance"
-group by "InsuranceCompany";
-```
+SELECT student_name, grade
+FROM GRADES g
+WHERE grade = (
+  SELECT MIN(grade)
+  FROM GRADES
+  WHERE subject = g.subject
+);
 
 **Output:**
-<img width="850" height="737" alt="image" src="https://github.com/user-attachments/assets/a01853de-2dcc-48a4-b6dc-a2598e859f55" />
-
-
+<img width="1177" height="531" alt="image" src="https://github.com/user-attachments/assets/b8a5cfc4-85cf-4f58-835c-f5210d1a3c10" />
 **Question 3**
 ---
-Write a SQL query to calculate total purchase amount of all orders. Return total purchase amount.
+<img width="1205" height="593" alt="image" src="https://github.com/user-attachments/assets/dd092769-2758-4059-9cbe-ae20f71b7353" />
 
-Sample table: orders
-
-ord_no      purch_amt   ord_date    customer_id  salesman_id
-
-----------  ----------  ----------  -----------  -----------
-
-70001       150.5       2012-10-05  3005         5002
-
-70009       270.65      2012-09-10  3001         5005
-
-70002       65.26       2012-10-05  3002         5001
-
-For example:
-
-Result
-TOTAL
-----------
-17541.18
-
-
-```sql
-select SUM(purch_amt) as TOTAL from orders;
-```
+SELECT name
+FROM customer
+WHERE phone IN (
+  SELECT phone
+  FROM customer
+  GROUP BY phone
+  HAVING COUNT(*) = 1
+);
 
 **Output:**
-
-<img width="494" height="394" alt="image" src="https://github.com/user-attachments/assets/e45d3563-f6ed-4bda-8db4-167cc300c4f5" />
+<img width="814" height="541" alt="image" src="https://github.com/user-attachments/assets/87b8c775-96a7-4df6-8f45-db2122cacf1a" />
 
 
 **Question 4**
 ---
-Write a SQL query to find the total amount of fruits with a unit type of 'LB'.
+<img width="1178" height="772" alt="image" src="https://github.com/user-attachments/assets/6423d8b4-7f07-438e-ac13-65d679adebf4" />
 
-Note: Inventory attribute contains amount of fruits
-
-Table: fruits
-
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-unit        TEXT
-inventory   INTEGER
-price       REAL
- 
-
-For example:
-
-Result
-total
-----------
-225
-
-```sql
-select SUM(inventory) as total
-from fruits
-where unit='LB';
-```
+SELECT *
+FROM customer
+WHERE customer_id = (
+  SELECT salesman_id - 2001
+  FROM salesman
+  WHERE name = 'Mc Lyon'
+);
 
 **Output:**
-
-<img width="477" height="384" alt="image" src="https://github.com/user-attachments/assets/88011488-e77f-4ab9-b83b-83dba65314ff" />
-
-
+<img width="1250" height="412" alt="image" src="https://github.com/user-attachments/assets/389c3a3a-c08e-4b15-87e5-72a27aaf252b" />
 **Question 5**
 ---
-Write a SQL query to Calculate the average email length (in characters) for people who lives in Mumbai city
+<img width="936" height="554" alt="image" src="https://github.com/user-attachments/assets/6ef219b6-c1ac-43d0-b9d7-fa3a4c7f5c57" />
 
-Table: customer
-
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT   
-city        TEXT
-email       TEXT
-phone       INTEGER
-For example:
-
-Result
-avg_email_length_below_30
--------------------------
-14.0
-
-```sql
-select AVG(LENGTH(email)) as avg_email_length_below_30
-from customer
-where city='Mumbai';
-```
+SELECT medication_id, medication_name, dosage
+FROM Medications
+WHERE dosage = (
+  SELECT MIN(dosage)
+  FROM Medications
+);
 
 **Output:**
-
-<img width="712" height="393" alt="image" src="https://github.com/user-attachments/assets/d2fcac51-072a-495a-b2a0-7b53b2dff7c3" />
-
+<img width="1016" height="497" alt="image" src="https://github.com/user-attachments/assets/efdc2112-a6c0-4eca-b106-e3e8b01fe36a" />
 
 **Question 6**
 ---
-Write a SQL query to find  how many employees work in California?
+<img width="1198" height="681" alt="image" src="https://github.com/user-attachments/assets/37a209b0-4947-4a15-ad2a-cefff798e29d" />
 
-Table: employee
-
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-age         INTEGER
-city        TEXT
-income      INTEGER
- 
-
-For example:
-
-Result
-employees_in_california
------------------------
-2
+SELECT *
+FROM Employee
+WHERE age < (
+  SELECT AVG(age)
+  FROM Employee
+  WHERE income > 250000
+);
 
 
-```sql
-select count(*) as employees_in_california from employee where city='California';
-```
+**Output:**<img width="1245" height="624" alt="image" src="https://github.com/user-attachments/assets/c96c28b2-b829-4340-a56d-cc6d8f106a59" />
 
-**Output:**
-<img width="721" height="397" alt="image" src="https://github.com/user-attachments/assets/617888d2-c2bc-4770-9ec9-700b42bdee79" />
+
 
 **Question 7**
 ---
-Which cities (addresses) in the "customer1" table have an average salary lesser than Rs. 15000
+<img width="1162" height="637" alt="image" src="https://github.com/user-attachments/assets/b4986105-e4ce-46c9-9c17-0d269ee97490" />
 
-Sample table: customer1
-
-
-
-For example:
-
-Result
-address     AVG(salary)
-----------  -----------
-Ahmedabad   2000.0
-Bhopal      8500.0
-Delhi       1500.0
-Hyderabad   4500.0
-Indore      10000.0
-Kota        2000.0
-Mumbai      6500.0
-
-
-```sql
-select address,AVG(salary)
-from customer1
-group by address
-having AVG(salary)<15000;
-```
-
+SELECT *
+FROM Employee
+WHERE age < (
+  SELECT AVG(age)
+  FROM Employee
+  WHERE income > 1000000
+);
 **Output:**
-<img width="640" height="679" alt="image" src="https://github.com/user-attachments/assets/7105c244-4c29-4bbe-b610-539935812c6d" />
+<img width="1280" height="508" alt="image" src="https://github.com/user-attachments/assets/c385b22e-3f27-4bf7-9128-e644ad181def" />
 
 
 **Question 8**
 ---
--- Paste Question 8 here
+<img width="1011" height="777" alt="image" src="https://github.com/user-attachments/assets/5c0236ad-eda9-489f-818c-7dfa75363eeb" />
 
-```sql
--- Paste your SQL code below for Question 8
-```
-
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 1500;
 **Output:**
 
-![Output8](output.png)
+<img width="1263" height="681" alt="image" src="https://github.com/user-attachments/assets/07a0a620-51c7-4dc1-8b5e-760b9db6f560" />
 
 **Question 9**
----
-Write the SQL query that accomplishes the selection of average price for each category from the "products" table and includes only those products where the average price falls between 10 and 15.
+<img width="1104" height="476" alt="image" src="https://github.com/user-attachments/assets/fe917261-edb9-48de-96e6-f2fe0ec139d3" />
 
-Sample table: products
-
-
-
-For example:
-
-Result
-category_id  AVG(Price)
------------  ----------
-1            12.375
-
-
-```sql
-select category_id,AVG(Price) from products group by category_id having AVG(Price) between 10 and 15;
-```
+SELECT *
+FROM Departments
+WHERE LENGTH(department_name) > (
+  SELECT AVG(LENGTH(department_name))
+  FROM Departments
+);
 
 **Output:**
-<img width="770" height="430" alt="image" src="https://github.com/user-attachments/assets/ec160979-7942-47ba-8c60-f92b8f7ebe68" />
 
-
-
+<img width="679" height="475" alt="image" src="https://github.com/user-attachments/assets/4c7257d4-089f-4231-8193-b250fc3037b4" />
 **Question 10**
 ---
-How many prescriptions were written by each doctor?
+<img width="1059" height="724" alt="image" src="https://github.com/user-attachments/assets/de1bf945-84b9-4070-8d02-55329429060c" />
 
-Sample tablePrescriptions Table
-
-
-
-For example:
-
-Result
-DoctorID    TotalPrescriptions
-----------  ------------------
-1           1
-2           1
-3           1
-4           1
-5           1
-6           1
-7           1
-8           1
-9           1
-10          1
-
-```sql
-select DoctorID,count(PrescriptionID) as TotalPrescriptions
-from Prescriptions
-group by DoctorID;
-```
-
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY < 2500;
 **Output:**
-<img width="722" height="902" alt="image" src="https://github.com/user-attachments/assets/33151c25-68e6-4cd8-83d8-3ce0d866e789" />
+<img width="1274" height="553" alt="image" src="https://github.com/user-attachments/assets/a8ef9a91-1b47-466f-9a80-a0221bb5cded" />
 
 
 
 ## RESULT
 Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
+
+
+
+
